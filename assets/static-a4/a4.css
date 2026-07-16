@@ -1,0 +1,201 @@
+:root {
+  --a4-width: 210mm;
+  --a4-height: 297mm;
+  --page-margin-top: 20mm;
+  --page-margin-right: 20mm;
+  --page-margin-bottom: 20mm;
+  --page-margin-left: 20mm;
+  --page-gap: 18px;
+  --page-font: SimSun, "宋体", serif;
+  color: #111;
+  font-family: var(--page-font);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #e8edf1;
+}
+
+.preview-toolbar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-bottom: 1px solid #cbd5df;
+  background: rgba(255, 255, 255, 0.96);
+  font-family: system-ui, sans-serif;
+}
+
+.preview-toolbar strong {
+  margin-right: auto;
+}
+
+.preview-toolbar button {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid #8092a3;
+  border-radius: 4px;
+  background: #fff;
+  color: #17212b;
+  cursor: pointer;
+}
+
+.a4-document-root {
+  display: grid;
+  justify-content: center;
+  gap: var(--page-gap);
+  padding: 24px;
+}
+
+.a4-page {
+  position: relative;
+  width: var(--a4-width);
+  height: var(--a4-height);
+  min-height: var(--a4-height);
+  overflow: hidden;
+  padding: var(--page-margin-top) var(--page-margin-right) var(--page-margin-bottom) var(--page-margin-left);
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.16);
+  color: #000;
+}
+
+.a4-page--landscape {
+  width: var(--a4-height);
+  height: var(--a4-width);
+  min-height: var(--a4-width);
+}
+
+.a4-page__header,
+.a4-page__footer {
+  position: absolute;
+  right: var(--page-margin-right);
+  left: var(--page-margin-left);
+  font-size: 9pt;
+  line-height: 1;
+}
+
+.a4-page__header {
+  top: 10mm;
+  text-align: right;
+}
+
+.a4-page__footer {
+  bottom: 10mm;
+  text-align: center;
+}
+
+.a4-page__content {
+  width: 100%;
+  height: 100%;
+}
+
+.a4-page h1 {
+  margin: 0 0 12pt;
+  font-size: 18pt;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.a4-page p {
+  margin: 0 0 6pt;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+.a4-placeholder,
+[data-missing="true"] {
+  color: #b42318;
+  background: #fff1f0;
+}
+
+.document-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.document-table th,
+.document-table td {
+  padding: 1.5mm 2mm;
+  border: 0.35mm solid #000;
+  font-size: 10.5pt;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.document-image-box,
+.document-mark-box {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.document-image-box img,
+.document-mark-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.document-mark-box {
+  mix-blend-mode: multiply;
+}
+
+[data-marks-visible="false"] .document-mark-box {
+  visibility: hidden;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    min-height: 0;
+    background: #fff;
+  }
+
+  [data-print="ignore"] {
+    display: none !important;
+  }
+
+  .a4-document-root {
+    display: block;
+    padding: 0;
+  }
+
+  .a4-page {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .a4-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .a4-placeholder,
+  [data-missing="true"] {
+    background: transparent;
+  }
+}
+

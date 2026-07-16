@@ -1,0 +1,146 @@
+.word-a4-root {
+  --word-a4-width: 210mm;
+  --word-a4-height: 297mm;
+  --word-a4-margin-top: 20mm;
+  --word-a4-margin-right: 20mm;
+  --word-a4-margin-bottom: 20mm;
+  --word-a4-margin-left: 20mm;
+  display: grid;
+  justify-content: center;
+  gap: 18px;
+  color: #000;
+  font-family: SimSun, "宋体", serif;
+  font-synthesis: none;
+}
+
+.word-a4-root,
+.word-a4-root * {
+  box-sizing: border-box;
+}
+
+.word-a4-page {
+  position: relative;
+  width: var(--word-a4-width);
+  height: var(--word-a4-height);
+  min-height: var(--word-a4-height);
+  overflow: hidden;
+  padding: var(--word-a4-margin-top) var(--word-a4-margin-right) var(--word-a4-margin-bottom) var(--word-a4-margin-left);
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.16);
+}
+
+.word-a4-page--landscape {
+  width: var(--word-a4-height);
+  height: var(--word-a4-width);
+  min-height: var(--word-a4-width);
+}
+
+.word-a4-page__header,
+.word-a4-page__footer {
+  position: absolute;
+  right: var(--word-a4-margin-right);
+  left: var(--word-a4-margin-left);
+  font-size: 9pt;
+  line-height: 1;
+}
+
+.word-a4-page__header {
+  top: 10mm;
+  text-align: right;
+}
+
+.word-a4-page__footer {
+  bottom: 10mm;
+  text-align: center;
+}
+
+.word-a4-page__content {
+  width: 100%;
+  height: 100%;
+}
+
+.word-a4-page h1 {
+  margin: 0 0 12pt;
+  font-size: 18pt;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.word-a4-page p {
+  margin: 0 0 6pt;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+.word-a4-missing-value {
+  color: #b42318;
+  background: #fff1f0;
+}
+
+.word-a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.word-a4-table th,
+.word-a4-table td {
+  padding: 1.5mm 2mm;
+  border: 0.35mm solid #000;
+  font-size: 10.5pt;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.word-a4-image-box,
+.word-a4-mark-box {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.word-a4-image-box img,
+.word-a4-mark-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.word-a4-mark-box {
+  mix-blend-mode: multiply;
+}
+
+[data-document-pack-mark-signature-visible="false"] .word-a4-root [data-document-pack-mark="signature"],
+[data-document-pack-mark-seal-visible="false"] .word-a4-root [data-document-pack-mark="seal"] {
+  visibility: hidden !important;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  .word-a4-root {
+    display: block;
+    gap: 0;
+  }
+
+  .word-a4-page {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .word-a4-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .word-a4-missing-value {
+    background: transparent;
+  }
+}
+

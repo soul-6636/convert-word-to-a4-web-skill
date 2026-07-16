@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word 转 A4 网页"
+  short_description: "提取 Word 页面版式并生成可维护、可打印的 A4 网页模板"
+  default_prompt: "使用 $convert-word-to-a4-web，把提供的 Word 文档转换为与原稿分页和版式一致的 A4 网页模板，并完成打印与 PDF 验证。"
